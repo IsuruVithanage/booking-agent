@@ -1,0 +1,11 @@
+# ---------------------------------------------------------------------------
+# Core Runtime
+# ---------------------------------------------------------------------------
+openai-agents>=0.0.19          # OpenAI Agents SDK (includes MCP SSE client)
+openai>=1.54.0                 # OpenAI Python client
+python-dotenv>=1.0.0           # Load .env file
+
+# ---------------------------------------------------------------------------
+# WSO2 Agent Manager Observability
+# ---------------------------------------------------------------------------
+amp-instrumentation==0.4.0     # Zero-code OTel tracing → WSO2 Agent Manager
