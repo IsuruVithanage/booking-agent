@@ -33,10 +33,10 @@ ENV OPENAI_MODEL=gpt-4o
 ENV MCP_PROXY_URL=http://localhost:8080/mcp/booking-proxy/sse
 ENV AMP_OTEL_ENDPOINT=http://localhost:4318
 
-# Expose no HTTP port – this is a long-running CLI agent.
-# If you add an HTTP interface later, EXPOSE it here.
+# Expose port 8000 for the WSO2 "Chat Agent" interface
+EXPOSE 8000
 
 # --- Entrypoint via amp-instrument for automatic OTel tracing --
-# amp-instrument wraps the python process and forwards all
+# amp-instrument wraps the uvicorn process and forwards all
 # OTel signals to AMP_OTEL_ENDPOINT using AMP_AGENT_API_KEY.
-ENTRYPOINT ["amp-instrument", "python", "agent.py"]
+ENTRYPOINT ["amp-instrument", "uvicorn", "agent:app", "--host", "0.0.0.0", "--port", "8000"]

@@ -6,6 +6,12 @@ openai>=1.54.0                 # OpenAI Python client
 python-dotenv>=1.0.0           # Load .env file
 
 # ---------------------------------------------------------------------------
+# Web Server (Required for WSO2 Agent Manager 'Chat Agent')
+# ---------------------------------------------------------------------------
+fastapi>=0.115.0
+uvicorn>=0.32.0
+
+# ---------------------------------------------------------------------------
 # WSO2 Agent Manager Observability
 # ---------------------------------------------------------------------------
 amp-instrumentation==0.4.0     # Zero-code OTel tracing → WSO2 Agent Manager
