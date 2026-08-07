@@ -38,6 +38,7 @@ except ImportError:
 OPENAI_API_KEY: str = os.environ.get("OPENAI_API_KEY", "")
 _raw_mcp_url: str = os.getenv("MCP_PROXY_URL", "")
 MCP_PROXY_URL: Optional[str] = _raw_mcp_url if _raw_mcp_url and _raw_mcp_url.lower() != "none" else None
+MCP_PROXY_API_KEY: str = os.getenv("MCP_PROXY_API_KEY", "")
 MODEL: str = os.getenv("OPENAI_MODEL", "gpt-4o")
 
 MCP_ENABLED = MCP_PROXY_URL is not None
@@ -98,9 +99,13 @@ async def chat(request: ChatRequest):
     try:
         if MCP_ENABLED:
             # ── With MCP proxy ────────────────────────────────────────────
+            mcp_params = {"url": MCP_PROXY_URL}
+            if MCP_PROXY_API_KEY:
+                mcp_params["headers"] = {"Authorization": f"Bearer {MCP_PROXY_API_KEY}"}
+                
             async with MCPServerSse(
                 name="booking-mcp-proxy",
-                params={"url": MCP_PROXY_URL},
+                params=mcp_params,
             ) as mcp_server:
                 agent = Agent(
                     name="BookingAgent",
@@ -141,4 +146,4 @@ async def health():
 if __name__ == "__main__":
     # pyrefly: ignore [missing-import]
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="0.0.0.0", port=8001)
