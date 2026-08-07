@@ -21,7 +21,7 @@ from pydantic import BaseModel
 # pyrefly: ignore [missing-import]
 from agents import Agent, Runner
 # pyrefly: ignore [missing-import]
-from agents.mcp import MCPServerSse
+from agents.mcp import MCPServerStreamableHttp
 
 # Load .env for local development only — in the AMP platform,
 # environment variables are injected directly by the runtime.
@@ -37,10 +37,7 @@ except ImportError:
 # ---------------------------------------------------------------------------
 OPENAI_API_KEY: str = os.environ.get("OPENAI_API_KEY", "")
 _raw_mcp_url: str = os.getenv("MCP_PROXY_URL") or os.getenv("BOOKING_MCP_URL", "")
-if _raw_mcp_url and _raw_mcp_url.lower() != "none":
-    MCP_PROXY_URL: Optional[str] = _raw_mcp_url if _raw_mcp_url.endswith("/sse") else f"{_raw_mcp_url.rstrip('/')}/sse"
-else:
-    MCP_PROXY_URL = None
+MCP_PROXY_URL: Optional[str] = _raw_mcp_url if _raw_mcp_url and _raw_mcp_url.lower() != "none" else None
 MCP_PROXY_API_KEY: str = os.getenv("MCP_PROXY_API_KEY") or os.getenv("BOOKING_MCP_API_KEY", "")
 MODEL: str = os.getenv("OPENAI_MODEL", "gpt-4o")
 
@@ -106,7 +103,7 @@ async def chat(request: ChatRequest):
             if MCP_PROXY_API_KEY:
                 mcp_params["headers"] = {"Authorization": f"Bearer {MCP_PROXY_API_KEY}"}
                 
-            async with MCPServerSse(
+            async with MCPServerStreamableHttp(
                 name="booking-mcp-proxy",
                 params=mcp_params,
             ) as mcp_server:
