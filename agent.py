@@ -13,15 +13,20 @@ import os
 from contextlib import asynccontextmanager
 from typing import Any, Dict, Optional
 
+# pyrefly: ignore [missing-import]
 from fastapi import FastAPI, HTTPException
+# pyrefly: ignore [missing-import]
 from pydantic import BaseModel
 
+# pyrefly: ignore [missing-import]
 from agents import Agent, Runner
+# pyrefly: ignore [missing-import]
 from agents.mcp import MCPServerSse
 
 # Load .env for local development only — in the AMP platform,
 # environment variables are injected directly by the runtime.
 try:
+    # pyrefly: ignore [missing-import]
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
@@ -134,5 +139,6 @@ async def health():
 # Entry point (local dev — run directly without Docker)
 # ---------------------------------------------------------------------------
 if __name__ == "__main__":
+    # pyrefly: ignore [missing-import]
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
