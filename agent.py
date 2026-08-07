@@ -37,7 +37,10 @@ except ImportError:
 # ---------------------------------------------------------------------------
 OPENAI_API_KEY: str = os.environ.get("OPENAI_API_KEY", "")
 _raw_mcp_url: str = os.getenv("MCP_PROXY_URL") or os.getenv("BOOKING_MCP_URL", "")
-MCP_PROXY_URL: Optional[str] = _raw_mcp_url if _raw_mcp_url and _raw_mcp_url.lower() != "none" else None
+if _raw_mcp_url and _raw_mcp_url.lower() != "none":
+    MCP_PROXY_URL: Optional[str] = _raw_mcp_url if _raw_mcp_url.endswith("/sse") else f"{_raw_mcp_url.rstrip('/')}/sse"
+else:
+    MCP_PROXY_URL = None
 MCP_PROXY_API_KEY: str = os.getenv("MCP_PROXY_API_KEY") or os.getenv("BOOKING_MCP_API_KEY", "")
 MODEL: str = os.getenv("OPENAI_MODEL", "gpt-4o")
 
