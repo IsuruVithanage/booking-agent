@@ -33,6 +33,12 @@ ENV OPENAI_MODEL=gpt-4o
 ENV MCP_PROXY_URL=http://localhost:8080/mcp/booking-proxy/sse
 ENV AMP_OTEL_ENDPOINT=http://localhost:4318
 
+# --- Security: Run as non-root user ------------------------
+RUN useradd -m -u 10001 agentuser \
+    && chown -R agentuser:agentuser ${APP_DIR}
+
+USER agentuser
+
 # Expose port 8000 for the WSO2 "Chat Agent" interface
 EXPOSE 8000
 
