@@ -101,7 +101,10 @@ async def chat(request: ChatRequest):
             # ── With MCP proxy ────────────────────────────────────────────
             mcp_params = {"url": MCP_PROXY_URL}
             if MCP_PROXY_API_KEY:
-                mcp_params["headers"] = {"Authorization": f"Bearer {MCP_PROXY_API_KEY}"}
+                mcp_params["headers"] = {
+                    "API-Key": MCP_PROXY_API_KEY,
+                    "Authorization": ""
+                }
                 
             async with MCPServerStreamableHttp(
                 name="booking-mcp-proxy",
